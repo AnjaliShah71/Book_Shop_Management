@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShop Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <span>BookShop MS</span>
+        </div>
+        <nav>
+            <ul>
+                <li class="active" data-target="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                <li data-target="books"><i class="fas fa-book"></i> Books</li>
+                <li data-target="suppliers"><i class="fas fa-truck"></i> Suppliers</li>
+                <li data-target="purchases"><i class="fas fa-shopping-cart"></i> Purchases</li>
+                <li data-target="employees"><i class="fas fa-users"></i> Employees</li>
+                <li data-target="members"><i class="fas fa-id-card"></i> Members</li>
+                <li data-target="sales"><i class="fas fa-chart-line"></i> Sales</li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search anything...">
+            </div>
+            <div class="user-info">
+                <span>Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <main id="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <h1>Dashboard Overview</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <div class="info">
+                            <h3>Total Books</h3>
+                            <p id="total-books">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div class="info">
+                            <h3>Sales This Year</h3>
+                            <p id="total-sales">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="info">
+                            <h3>Members</h3>
+                            <p id="total-members">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Books Section -->
+            <section id="books" class="content-section">
+                <div class="section-header">
+                    <h1>Book Inventory</h1>
+                    <button class="btn-primary" onclick="showModal('add-book-modal')"><i class="fas fa-plus"></i> Add New Book</button>
+                </div>
+                <div class="table-container">
+                    <table id="books-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Author</th>
+                                <th>Year</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Other sections will be dynamically handled or populated -->
+        </main>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div id="add-book-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('add-book-modal')">&times;</span>
+            <h2>Add New Book</h2>
+            <form id="add-book-form">
+                <div class="form-group">
+                    <label>Book Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" name="auth" required>
+                </div>
+                <div class="form-group">
+                    <label>Publication Year</label>
+                    <input type="number" name="yearPub" required>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" name="price" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" name="qty" required>
+                </div>
+                <button type="submit" class="btn-primary">Save Book</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
